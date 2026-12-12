@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>III Domingo de Adviento — 13 de diciembre de 2026</title>
+  <style>
+    :root {
+      --liturgical: #B05B78;
+      --liturgical-dark: #8E415C;
+      --liturgical-soft: #F9EFF2;
+      --liturgical-border: #E5C5D0;
+      --bg: #FCFBF9;
+      --surface: #FFFFFF;
+      --text: #1F1D1E;
+      --text-muted: #5C5558;
+      --border: #E6E0E2;
+      --chord-color: #9E3B5D;
+      --font-size: 18px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.dark-mode {
+      --liturgical: #D4849F;
+      --liturgical-dark: #E39CB4;
+      --liturgical-soft: #2A1E23;
+      --liturgical-border: #4D333D;
+      --bg: #141213;
+      --surface: #1E1B1C;
+      --text: #F2ECEE;
+      --text-muted: #B8AEB1;
+      --border: #332C2E;
+      --chord-color: #EA9AB4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--font-size);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Cabecera Litúrgica */
+    header.liturgical-header {
+      background: linear-gradient(180deg, var(--liturgical-soft) 0%, var(--bg) 100%);
+      border-top: 8px solid var(--liturgical);
+      border-bottom: 1px solid var(--liturgical-border);
+      padding: 1.25rem 1rem 1rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--liturgical);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    body.dark-mode .badge {
+      color: #141213;
+    }
+
+    h1 {
+      margin: 0.2rem 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .subtitle-date {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Barra de herramientas */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-tool {
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--liturgical);
+    }
+
+    .btn-tool.active {
+      background-color: var(--liturgical);
+      color: #FFFFFF;
+      border-color: var(--liturgical);
+    }
+
+    body.dark-mode .btn-tool.active {
+      color: #141213;
+    }
+
+    .transpose-controls {
+      display: none;
+      align-items: center;
+      gap: 0.3rem;
+      margin-left: 0.2rem;
+    }
+
+    body.choir-mode .transpose-controls {
+      display: inline-flex;
+    }
+
+    .tone-badge {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0 0.25rem;
+      min-width: 2.2rem;
+      text-align: center;
+    }
+
+    /* Índice rápido */
+    nav.quick-nav {
+      max-width: 720px;
+      margin: 0.85rem auto 0;
+      padding: 0 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    nav.quick-nav a {
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--liturgical-dark);
+      background-color: var(--liturgical-soft);
+      border: 1px solid var(--liturgical-border);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    nav.quick-nav a:hover {
+      background-color: var(--liturgical);
+      color: #FFFFFF;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 720px;
+      margin: 1rem auto 2.5rem;
+      padding: 0 0.85rem;
+    }
+
+    .section-divider {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--liturgical-dark);
+      margin: 1.75rem 0 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid var(--liturgical-border);
+    }
+
+    /* Tarjetas */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--liturgical);
+      border-radius: 0.65rem;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .moment-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--liturgical-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .card-title {
+      margin: 0 0 0.4rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .citation {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .rubric-intro {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0.25rem 0 0.65rem;
+    }
+
+    .response-antiphon {
+      background-color: var(--liturgical-soft);
+      border-left: 3px solid var(--liturgical);
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.35rem;
+      margin: 0.5rem 0 0.75rem;
+      font-family: var(--font-serif);
+      font-weight: 700;
+    }
+
+    .response-antiphon span.r-tag {
+      color: var(--liturgical-dark);
+      margin-right: 0.35rem;
+    }
+
+    /* Desplegables */
+    details {
+      margin-top: 0.5rem;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--liturgical-dark);
+      background-color: var(--liturgical-soft);
+      border: 1px solid var(--liturgical-border);
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.45rem;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "▸";
+      font-size: 0.85rem;
+      transition: transform 0.15s ease;
+    }
+
+    details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .reading-body {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+    }
+
+    .reading-body p {
+      margin: 0 0 0.75rem;
+    }
+
+    .reading-close {
+      margin-top: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .reading-close strong {
+      color: var(--text);
+    }
+
+    /* Cantos y Acordes */
+    .song-body {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.96rem;
+    }
+
+    .song-block {
+      margin-bottom: 1rem;
+    }
+
+    .song-block.chorus {
+      font-weight: 700;
+      padding-left: 0.65rem;
+      border-left: 2px solid var(--liturgical-border);
+    }
+
+    .verse-line {
+      margin-bottom: 0.35rem;
+    }
+
+    .chord-line {
+      display: none;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--chord-color);
+      line-height: 1.2;
+      white-space: pre-wrap;
+      margin-bottom: 0.05rem;
+    }
+
+    body.choir-mode .chord-line {
+      display: block;
+    }
+
+    .lyric-line {
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="liturgical-header">
+    <div class="badge">Tiempo de Adviento · Ciclo B</div>
+    <h1>III Domingo de Adviento</h1>
+    <p class="subtitle-date">Domingo, 13 de diciembre de 2026</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Opciones de lectura">
+    <button type="button" class="btn-tool" id="btn-font-dec" aria-label="Reducir letra">A−</button>
+    <button type="button" class="btn-tool" id="btn-font-inc" aria-label="Aumentar letra">A+</button>
+    <button type="button" class="btn-tool" id="btn-dark">Modo Oscuro</button>
+    <button type="button" class="btn-tool" id="btn-choir">Acordes Coro</button>
+    <div class="transpose-controls" id="transpose-controls">
+      <button type="button" class="btn-tool" id="btn-semi-down">−½ tono</button>
+      <span class="tone-badge" id="tone-offset">0</span>
+      <button type="button" class="btn-tool" id="btn-semi-up">+½ tono</button>
+    </div>
+  </div>
+
+  <nav class="quick-nav" aria-label="Índice de la celebración">
+    <a href="#entrada">Entrada</a>
+    <a href="#lecturas">Lecturas</a>
+    <a href="#ofertorio">Ofertorio</a>
+    <a href="#santo">Santo</a>
+    <a href="#comunion">Comunión</a>
+    <a href="#salida">Salida</a>
+  </nav>
+
+  <main>
+
+    <!-- RITOS INICIALES -->
+    <div class="section-divider">Ritos Iniciales</div>
+
+    <section class="card" id="entrada">
+      <div class="moment-label">Canto de Entrada</div>
+      <h2 class="card-title">Preparad el camino al Señor</h2>
+      <details>
+        <summary>Ver letra del canto</summary>
+        <div class="song-body">
+          <div class="song-block chorus">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol                 Do">Sol                 Do</div>
+              <div class="lyric-line">Preparad el camino al Señor</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol                 Re      Sol">Sol                 Re      Sol</div>
+              <div class="lyric-line">y escuchad la palabra de Dios. (bis)</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Do">Sol             Do</div>
+              <div class="lyric-line">Voz que clama en el desierto:</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Re">Sol             Re</div>
+              <div class="lyric-line">preparad el camino al Señor;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Do">Sol             Do</div>
+              <div class="lyric-line">haced rectas todas sus sendas:</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Re      Sol">Sol             Re      Sol</div>
+              <div class="lyric-line">preparad el camino al Señor.</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Do">Sol             Do</div>
+              <div class="lyric-line">Voz que clama en el desierto:</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Re">Sol             Re</div>
+              <div class="lyric-line">preparad el camino al Señor;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Do">Sol             Do</div>
+              <div class="lyric-line">allanad sus senderos por siempre:</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Re      Sol">Sol             Re      Sol</div>
+              <div class="lyric-line">preparad el camino al Señor.</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Do">Sol             Do</div>
+              <div class="lyric-line">Voz que clama en el desierto:</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Re">Sol             Re</div>
+              <div class="lyric-line">preparad el camino al Señor;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Do">Sol             Do</div>
+              <div class="lyric-line">desterrad la mentira por siempre:</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol             Re      Sol">Sol             Re      Sol</div>
+              <div class="lyric-line">preparad el camino al Señor.</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- LITURGIA DE LA PALABRA -->
+    <div class="section-divider" id="lecturas">Liturgia de la Palabra</div>
+
+    <!-- Primera Lectura -->
+    <section class="card">
+      <div class="moment-label">Primera Lectura</div>
+      <h2 class="card-title">Lectura del libro de Isaías</h2>
+      <div class="citation">Is 61, 1-2a. 10-11</div>
+      <p class="rubric-intro">Desbordo de gozo en el Señor.</p>
+      <details>
+        <summary>Leer texto completo</summary>
+        <div class="reading-body">
+          <p>El Espíritu del Señor, Dios, está sobre mí, porque el Señor me ha ungido.</p>
+          <p>Me ha enviado para dar la buena noticia a los pobres, para curar los corazones desgarrados, proclamar la amnistía a los cautivos, y a los prisioneros la libertad; para proclamar un año de gracia del Señor.</p>
+          <p>Desbordo de gozo en el Señor, y me alegro con mi Dios: porque me ha puesto un traje de salvación, y me ha envuelto con un manto de justicia, como novio que se pone la corona, o novia que se adorna con sus joyas.</p>
+          <p>Como el suelo echa sus brotes, como un jardín hace brotar sus semillas, así el Señor hará brotar la justicia y los himnos ante todos los pueblos.</p>
+          <div class="reading-close">
+            Palabra de Dios.<br />
+            <strong>R/. Te alabamos, Señor.</strong>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Salmo Responsorial -->
+    <section class="card">
+      <div class="moment-label">Salmo Responsorial</div>
+      <h2 class="card-title">Cántico de la Virgen María</h2>
+      <div class="citation">Lc 1, 46-48. 49-50. 53-54</div>
+      <div class="response-antiphon">
+        <span class="r-tag">R/.</span> Me alegro con mi Dios.
+      </div>
+      <details>
+        <summary>Leer salmo completo</summary>
+        <div class="reading-body">
+          <p>Proclama mi alma la grandeza del Señor,<br />
+          se alegra mi espíritu en Dios, mi salvador;<br />
+          porque ha mirado la humildad de su esclava.<br />
+          Desde ahora me felicitarán todas las generaciones. <strong>R/.</strong></p>
+
+          <p>Porque el Poderoso ha hecho obras grandes en mí:<br />
+          su nombre es santo, y su misericordia llega a sus fieles<br />
+          de generación en generación. <strong>R/.</strong></p>
+
+          <p>A los hambrientos los colma de bienes<br />
+          y a los ricos los despide vacíos.<br />
+          Auxilia a Israel, su siervo,<br />
+          acordándose de la misericordia. <strong>R/.</strong></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Segunda Lectura -->
+    <section class="card">
+      <div class="moment-label">Segunda Lectura</div>
+      <h2 class="card-title">Lectura de la primera carta del apóstol san Pablo a los Tesalonicenses</h2>
+      <div class="citation">1 Tes 5, 16-24</div>
+      <p class="rubric-intro">Que todo vuestro espíritu, alma y cuerpo se mantenga sin reproche hasta la venida del Señor.</p>
+      <details>
+        <summary>Leer texto completo</summary>
+        <div class="reading-body">
+          <p>Hermanos:</p>
+          <p>Estad siempre alegres. Sed constantes en orar. Dad gracias en toda ocasión: esta es la voluntad de Dios en Cristo Jesús respecto de vosotros.</p>
+          <p>No apaguéis el espíritu, no despreciéis las profecías. Examinadlo todo; quedaos con lo bueno. Guardaos de toda clase de mal.</p>
+          <p>Que el mismo Dios de la paz os santifique totalmente, y que todo vuestro espíritu, alma y cuerpo, se mantenga sin reproche hasta la venida de nuestro Señor Jesucristo. El que os llama es fiel, y él lo realizará.</p>
+          <div class="reading-close">
+            Palabra de Dios.<br />
+            <strong>R/. Te alabamos, Señor.</strong>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Aclamación antes del Evangelio -->
+    <section class="card">
+      <div class="moment-label">Aclamación antes del Evangelio</div>
+      <div class="citation">Is 61, 1 (cf. Lc 4, 18)</div>
+      <div class="response-antiphon">
+        <span class="r-tag">R/.</span> Aleluya, aleluya, aleluya.
+      </div>
+      <p class="rubric-intro">El Espíritu del Señor está sobre mí; me ha enviado para anunciar el Evangelio a los pobres.</p>
+    </section>
+
+    <!-- Evangelio -->
+    <section class="card">
+      <div class="moment-label">Evangelio</div>
+      <h2 class="card-title">Lectura del santo Evangelio según san Juan</h2>
+      <div class="citation">Jn 1, 6-8. 19-28</div>
+      <p class="rubric-intro">En medio de vosotros hay uno que no conocéis.</p>
+      <details>
+        <summary>Leer texto completo</summary>
+        <div class="reading-body">
+          <p>Surgió un hombre enviado por Dios, que se llamaba Juan: este venía como testigo, para dar testimonio de la luz, para que todos creyeran por medio de él. No era él la luz, sino el que daba testimonio de la luz.</p>
+          <p>Y este es el testimonio de Juan, cuando los judíos enviaron desde Jerusalén sacerdotes y levitas a que le preguntaran:</p>
+          <p>«¿Tú quién eres?».</p>
+          <p>Él confesó y no negó; confesó:</p>
+          <p>«Yo no soy el Mesías».</p>
+          <p>Le preguntaron:</p>
+          <p>«¿Entonces, qué? ¿Eres tú Elías?».</p>
+          <p>Él dijo:</p>
+          <p>«No lo soy».</p>
+          <p>«¿Eres tú el Profeta?».</p>
+          <p>Respondió:</p>
+          <p>«No».</p>
+          <p>Y le dijeron:</p>
+          <p>«¿Quién eres, para que podamos dar una respuesta a los que nos han enviado? ¿Qué dices de ti mismo?».</p>
+          <p>Él contestó:</p>
+          <p>«Yo soy la voz que grita en el desierto: “Allanad el camino del Señor”, como dijo el profeta Isaías».</p>
+          <p>Entre los enviados había fariseos y le preguntaron:</p>
+          <p>«Entonces, ¿por qué bautizas si tú no eres el Mesías, ni Elías, ni el Profeta?».</p>
+          <p>Juan les respondió:</p>
+          <p>«Yo bautizo con agua; en medio de vosotros hay uno que no conocéis, el que viene detrás de mí, y al que no soy digno de desatar la correa de la sandalia».</p>
+          <p>Esto pasaba en Betania, en la otra orilla del Jordán, donde estaba Juan bautizando.</p>
+          <div class="reading-close">
+            Palabra del Señor.<br />
+            <strong>R/. Gloria a ti, Señor Jesús.</strong>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- LITURGIA EUCARÍSTICA -->
+    <div class="section-divider">Liturgia Eucarística</div>
+
+    <!-- Canto de Ofertorio -->
+    <section class="card" id="ofertorio">
+      <div class="moment-label">Canto de Ofertorio</div>
+      <h2 class="card-title">Te ofrecemos el pan</h2>
+      <details>
+        <summary>Ver letra del canto</summary>
+        <div class="song-body">
+          <div class="song-block chorus">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Re                    Sol">Re                    Sol</div>
+              <div class="lyric-line">Te ofrecemos el pan, fruto de nuestro sudor;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="La7                   Re">La7                   Re</div>
+              <div class="lyric-line">te ofrecemos el vino, de nuestro campo el mejor.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Re7                   Sol">Re7                   Sol</div>
+              <div class="lyric-line">Para ti, Señor, el pan y el vino;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="La7                   Re">La7                   Re</div>
+              <div class="lyric-line">para ti, Señor, el trabajo de los campesinos.</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Re                    Sol">Re                    Sol</div>
+              <div class="lyric-line">Aquí tienes el pan, fruto de nuestro sudor;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="La7                   Re">La7                   Re</div>
+              <div class="lyric-line">aquí tienes el vino, de nuestro campo el mejor.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Re7                   Sol">Re7                   Sol</div>
+              <div class="lyric-line">Para ti, Señor, el pan y el vino;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="La7                   Re">La7                   Re</div>
+              <div class="lyric-line">para ti, Señor, el trabajo de los campesinos.</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Santo -->
+    <section class="card" id="santo">
+      <div class="moment-label">Aclamación</div>
+      <h2 class="card-title">Santo (Zaireño)</h2>
+      <details>
+        <summary>Ver letra del canto</summary>
+        <div class="song-body">
+          <div class="song-block chorus">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi      La    Mi       Si7    Mi">Mi      La    Mi       Si7    Mi</div>
+              <div class="lyric-line">Santo ooo oo, santo, ¡Hosa-anna! (2)</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi           La          Mi">Mi           La          Mi</div>
+              <div class="lyric-line">Hosanna hey, Hosanna hey,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="          La      Si7    Mi">          La      Si7    Mi</div>
+              <div class="lyric-line">Hosanna a Cristo Jesús. (2)</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi                   La">Mi                   La</div>
+              <div class="lyric-line">Los cielos y la tierra están llenos</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="      Si7        Mi">      Si7        Mi</div>
+              <div class="lyric-line">de tu gloria, Señor.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi                       La">Mi                       La</div>
+              <div class="lyric-line">Bendito el que viene en el nombre,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="      Si7           Mi">      Si7           Mi</div>
+              <div class="lyric-line">en el nombre tuyo, Señor.</div>
+            </div>
+          </div>
+
+          <div class="song-block chorus">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi           La          Mi">Mi           La          Mi</div>
+              <div class="lyric-line">Hosanna hey, Hosanna hey,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="          La      Si7    Mi">          La      Si7    Mi</div>
+              <div class="lyric-line">Hosanna a Cristo Jesús. (2)</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Canto de Comunión -->
+    <section class="card" id="comunion">
+      <div class="moment-label">Canto de Comunión</div>
+      <h2 class="card-title">Bendigamos al Señor</h2>
+      <details>
+        <summary>Ver letra del canto</summary>
+        <div class="song-body">
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Re                    Sim">Re                    Sim</div>
+              <div class="lyric-line">Bendigamos al Señor, Dios de toda la creación,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         Mim       La7">Sol         Mim       La7</div>
+              <div class="lyric-line">por habernos regalado su amor.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Fa#m                  Sim">Fa#m                  Sim</div>
+              <div class="lyric-line">Su bondad y su perdón y su gran fidelidad</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         La7       Re   Re7">Sol         La7       Re   Re7</div>
+              <div class="lyric-line">por los siglos de los siglos durarán.</div>
+            </div>
+          </div>
+
+          <div class="song-block chorus">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         La7       Re   Sim">Sol         La7       Re   Sim</div>
+              <div class="lyric-line">El Espíritu de Dios hoy está sobre mí,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         La7       Re   Re7">Sol         La7       Re   Re7</div>
+              <div class="lyric-line">y él es quien me ha ungido a proclamar</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         La7       Fa#m Sim">Sol         La7       Fa#m Sim</div>
+              <div class="lyric-line">la buena nueva a los más pobres,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         Mim       La7  (Re)">Sol         Mim       La7  (Re)</div>
+              <div class="lyric-line">la gracia de su salvación. (bis)</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Re                    Sim">Re                    Sim</div>
+              <div class="lyric-line">Enviados con poder y en el nombre de Jesús</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         Mim       La7">Sol         Mim       La7</div>
+              <div class="lyric-line">a sanar a los enfermos del dolor,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Fa#m                  Sim">Fa#m                  Sim</div>
+              <div class="lyric-line">a los ciegos dar visión, a los pobres la verdad,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         La7       Re   Re7">Sol         La7       Re   Re7</div>
+              <div class="lyric-line">y a los presos y oprimidos libertad.</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Re                    Sim">Re                    Sim</div>
+              <div class="lyric-line">Con la fuerza de su amor y de la resurrección</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         Mim       La7">Sol         Mim       La7</div>
+              <div class="lyric-line">anunciamos: llega ya la salvación.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Fa#m                  Sim">Fa#m                  Sim</div>
+              <div class="lyric-line">Que ni el miedo ni el temor, ni la duda o la opresión</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Sol         La7       Re   Re7">Sol         La7       Re   Re7</div>
+              <div class="lyric-line">borrarán la paz de nuestro corazón.</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- RITO DE CONCLUSIÓN -->
+    <div class="section-divider">Rito de Conclusión</div>
+
+    <section class="card" id="salida">
+      <div class="moment-label">Canto de Salida</div>
+      <h2 class="card-title">La Virgen sueña caminos</h2>
+      <details>
+        <summary>Ver letra del canto</summary>
+        <div class="song-body">
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi          La        Mi">Mi          La        Mi</div>
+              <div class="lyric-line">La Virgen sueña caminos, está a la espera;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            La        Mi        Si7       Mi">            La        Mi        Si7       Mi</div>
+              <div class="lyric-line">la Virgen sabe que el Niño está muy cerca.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            Si7">            Si7</div>
+              <div class="lyric-line">De Nazaret a Belén hay una senda;</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            La        Mi        Si7       Mi">            La        Mi        Si7       Mi</div>
+              <div class="lyric-line">por ella van los que creen en las promesas.</div>
+            </div>
+          </div>
+
+          <div class="song-block chorus">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            Si7">            Si7</div>
+              <div class="lyric-line">Los que soñáis y esperáis la Buena Nueva,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            La        Mi        Si7       Mi">            La        Mi        Si7       Mi</div>
+              <div class="lyric-line">abrid las puertas al Niño, que está muy cerca.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="La          Mi        Si7       Mi">La          Mi        Si7       Mi</div>
+              <div class="lyric-line">El Señor cerca está; él viene con la paz.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="La          Mi        Si7       Mi">La          Mi        Si7       Mi</div>
+              <div class="lyric-line">El Señor cerca está; él trae la verdad.</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi          La        Mi">Mi          La        Mi</div>
+              <div class="lyric-line">En estos días del año, el pueblo espera</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            La        Mi        Si7       Mi">            La        Mi        Si7       Mi</div>
+              <div class="lyric-line">que venga pronto el Mesías a nuestra tierra.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            Si7">            Si7</div>
+              <div class="lyric-line">En la ciudad de Belén llama a las puertas,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            La        Mi        Si7       Mi">            La        Mi        Si7       Mi</div>
+              <div class="lyric-line">pregunta en las posadas y no hay respuesta.</div>
+            </div>
+          </div>
+
+          <div class="song-block">
+            <div class="verse-line">
+              <div class="chord-line" data-chords="Mi          La        Mi">Mi          La        Mi</div>
+              <div class="lyric-line">La tarde ya lo sospecha: está alerta.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            La        Mi        Si7       Mi">            La        Mi        Si7       Mi</div>
+              <div class="lyric-line">El sol le dice a la luna que no se duerma.</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            Si7">            Si7</div>
+              <div class="lyric-line">A la ciudad de Belén vendrá una estrella,</div>
+            </div>
+            <div class="verse-line">
+              <div class="chord-line" data-chords="            La        Mi        Si7       Mi">            La        Mi        Si7       Mi</div>
+              <div class="lyric-line">vendrá con todo el que quiera cruzar fronteras.</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    Textos litúrgicos: Conferencia Episcopal Española · Hoja de participación móvil
+  </footer>
+
+  <script>
+    (function () {
+      let currentFontSize = 18;
+      const minFont = 15;
+      const maxFont = 26;
+      const root = document.documentElement;
+
+      document.getElementById("btn-font-dec").addEventListener("click", function () {
+        if (currentFontSize > minFont) {
+          currentFontSize -= 1;
+          root.style.setProperty("--font-size", currentFontSize + "px");
+        }
+      });
+
+      document.getElementById("btn-font-inc").addEventListener("click", function () {
+        if (currentFontSize < maxFont) {
+          currentFontSize += 1;
+          root.style.setProperty("--font-size", currentFontSize + "px");
+        }
+      });
+
+      const btnDark = document.getElementById("btn-dark");
+      btnDark.addEventListener("click", function () {
+        document.body.classList.toggle("dark-mode");
+        btnDark.classList.toggle("active");
+      });
+
+      const btnChoir = document.getElementById("btn-choir");
+      btnChoir.addEventListener("click", function () {
+        const active = document.body.classList.toggle("choir-mode");
+        btnChoir.classList.toggle("active");
+        if (active) {
+          document.querySelectorAll("section.card details").forEach(function (d) {
+            if (d.querySelector(".song-body")) {
+              d.setAttribute("open", "");
+            }
+          });
+        }
+      });
+
+      // Transposición en notación española
+      const notesSharp = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
+      const flatToSharp = {
+        "Reb": "Do#",
+        "Mib": "Re#",
+        "Solb": "Fa#",
+        "Lab": "Sol#",
+        "Sib": "La#"
+      };
+
+      let semitoneOffset = 0;
+      const toneBadge = document.getElementById("tone-offset");
+
+      function transposeChord(chordToken, shift) {
+        const match = chordToken.match(/^(Do#|Re#|Fa#|Sol#|La#|Reb|Mib|Solb|Lab|Sib|Do|Re|Mi|Fa|Sol|La|Si)(.*)$/);
+        if (!match) return chordToken;
+        let rootNote = match[1];
+        const suffix = match[2];
+        if (flatToSharp[rootNote]) {
+          rootNote = flatToSharp[rootNote];
+        }
+        const idx = notesSharp.indexOf(rootNote);
+        if (idx === -1) return chordToken;
+        const newIdx = (idx + shift % 12 + 12) % 12;
+        return notesSharp[newIdx] + suffix;
+      }
+
+      function applyTranspose(shift) {
+        semitoneOffset += shift;
+        toneBadge.textContent = (semitoneOffset > 0 ? "+" : "") + semitoneOffset;
+        document.querySelectorAll(".chord-line").forEach(function (el) {
+          const original = el.getAttribute("data-chords");
+          el.textContent = original.replace(/(Do#|Re#|Fa#|Sol#|La#|Reb|Mib|Solb|Lab|Sib|Do|Re|Mi|Fa|Sol|La|Si)([^\s()]*)/g, function (full) {
+            return transposeChord(full, semitoneOffset);
+          });
+        });
+      }
+
+      document.getElementById("btn-semi-down").addEventListener("click", function () {
+        applyTranspose(-1);
+      });
+
+      document.getElementById("btn-semi-up").addEventListener("click", function () {
+        applyTranspose(1);
+      });
+    })();
+  </script>
+</body>
+</html>
